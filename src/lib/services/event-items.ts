@@ -17,6 +17,9 @@ export function eventItem(reward: EventReward, event: StandardEvent, metadata: P
     return { name: 'Pyroxene', image: '/planner/icons/Misc/Pyroxene.png' };
   }
   if (resource.image) return resource;
+  if (resource.group === 'Equipment' && id.startsWith('G_')) {
+    return { name: resource.name, image: `/planner/icons/Gear/${id}.png` };
+  }
   if (reward.type === 'Gift' || reward.type === 'Furniture') {
     const folder = reward.type === 'Gift' ? 'Gifts' : 'Furniture';
     return { name: resource.name, image: `/planner/icons/${folder}/${encodeURIComponent(id)}.png` };

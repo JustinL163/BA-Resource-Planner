@@ -46,6 +46,13 @@ for (const id of boxEventIds) {
       const product = box.rewards[0];
       await expect(page.locator('[data-event-box-reward]').first()).toHaveAttribute('data-event-box-amount', String(product.amount));
       await expect(page.locator('[data-event-box-reward]').first()).toHaveAttribute('data-event-box-stock', String(product.count));
+      if (id === 'pandemic-hazard-rerun') {
+        for (const equipment of ['Hat', 'Gloves', 'Shoes', 'Bag', 'Badge', 'Hairpin', 'Charm', 'Watch', 'Necklace']) {
+          const image = page.locator(`[data-event-box-reward="G_${equipment}"] img`);
+          await expect(image).toHaveAttribute('src', `/planner/icons/Gear/G_${equipment}.png`);
+          await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
+        }
+      }
     }
     await page.locator('[data-event-tab="Targets"]').click();
     await page.locator('[data-event-mode="Manual"]').click();
@@ -87,7 +94,7 @@ for (const id of boxEventIds) {
     await page.locator(`[data-event-id="${id}"]`).click();
     await page.locator('[data-event-tab="Stages"]').click();
     await expect(page.getByRole('spinbutton', { name: 'Runs Q12', exact: true })).toHaveValue('100');
-    await expect(page.getByRole('checkbox', { name: 'Box Rewards', exact: true })).not.toBeChecked();
+    await expect(page.getByRole('checkbox', { name: 'Box Rewards', exact: true })).toBeChecked();
     expect(errors).toEqual([]);
     expect(missingImages).toEqual([]);
   });
